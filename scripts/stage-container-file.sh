@@ -14,5 +14,5 @@ container_path=$2
 stage_path=$3
 
 umask 077
-docker exec "$container" cat "$container_path" > "$stage_path"
+docker exec --user 0:0 "$container" cat "$container_path" > "$stage_path"
 chmod 0600 "$stage_path"

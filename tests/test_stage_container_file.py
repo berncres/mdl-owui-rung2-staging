@@ -29,7 +29,7 @@ def main() -> None:
         fake_docker.write_text(
             "#!/usr/bin/env bash\n"
             "set -euo pipefail\n"
-            "[[ $1 == exec && $2 == open-webui && $3 == cat ]] || exit 90\n"
+            "[[ $1 == exec && $2 == --user && $3 == 0:0 && $4 == open-webui && $5 == cat ]] || exit 90\n"
             f"cat {str(source)!r}\n"
         )
         fake_docker.chmod(0o700)
@@ -54,7 +54,7 @@ def main() -> None:
         restored = restore / staged_file.name
         assert restored.read_bytes() == expected
         assert restored.stat().st_mode & 0o777 == 0o600
-        print("PASS: private fixture staged as host-owned 0600; archive readable and restore byte/mode match")
+        print("PASS: mocked container stream staged as host-owned 0600; archive readable and restore byte/mode match")
 
 
 if __name__ == "__main__":
